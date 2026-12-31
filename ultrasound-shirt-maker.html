@@ -10,7 +10,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Ultrasound Shirt Maker · Tidy Week Studio</title>
+<title>Ultrasound Shirt Maker (Free Preview) · Tidy Week Studio</title>
 <style>
 :root{--bg:#faf6f1;--card:#fff;--ink:#2d2a32;--muted:#7a7380;--accent:#c98b8b;--accent2:#7fa7a1;--line:#eadfd6}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -83,9 +83,9 @@ canvas#mock{display:block;width:100%;height:auto;border-radius:12px}
 </head>
 <body>
 <header>
-  <h1>Free Ultrasound Shirt Maker</h1>
+  <h1>Ultrasound Shirt Maker</h1>
   <p class="sub">Turn your baby's first photo into a print-ready shirt design in under 2 minutes.</p>
-  <p class="sub" style="margin-top:6px;font-weight:600;color:var(--ink)">You get a free digital print file (PNG) to download. No physical shirt is sold or shipped.</p>
+  <p class="sub" style="margin-top:6px;font-weight:600;color:var(--ink)">Design it free and download a watermarked preview. The print-ready file (PNG 4500 × 5400, no watermark) is $4.99. No physical shirt is sold or shipped.</p>
   <div class="privacy">🔒 Your photo never leaves your device. Nothing is uploaded, ever.</div>
   <div class="how"><div><b>1</b>Add your ultrasound</div><div><b>2</b>Pick a style &amp; words</div><div><b>3</b>See it on a shirt</div><div><b>4</b>Download the file &amp; print it anywhere</div></div>
 </header>
@@ -149,7 +149,7 @@ canvas#mock{display:block;width:100%;height:auto;border-radius:12px}
     <div class="panel">
       <h2><span class="step">5</span>Download</h2>
       <p class="note" style="margin:0 0 8px">Check the live preview first. The file is exactly what you see, on a transparent background.</p>
-      <button class="btn big" id="dl" disabled>Download your print file (PNG, 4500 × 5400)</button>
+      <button class="btn big" id="dl" disabled>Download free preview (watermarked)</button>
       <div id="fbbox" style="margin:12px 0 4px;padding:12px;border-radius:12px;background:#f6f1ee;text-align:center">
         <div id="fbq" style="font-weight:600;margin-bottom:8px">Quick question: how was it to use?</div>
         <div id="fbbtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
@@ -503,6 +503,47 @@ let DL=null;
 try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(_){}
 $('closesave').onclick=()=>{$('savebox').hidden=true};
 loadSample('This is a sample ultrasound. Add yours in step 1 ↓');
+</script>
+
+<style>
+#buyPrint{display:block;margin:12px 0 4px;padding:16px 18px;border-radius:14px;background:#7a8c76;color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#buyPrint small{display:block;font-weight:500;font-size:13px;opacity:.95;margin-top:3px}
+#buyTop{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:999px;background:#c47060;color:#fff;font-weight:700;text-decoration:none}
+</style>
+<script>
+(function(){
+  var ETSY='https://www.etsy.com/listing/4652434589';
+  function ev(n){try{if(window.gtag)gtag('event',n,{tool:'ultrasound'})}catch(e){}}
+  var dl=document.getElementById('dl');
+  if(dl){
+    var a=document.createElement('a'); a.id='buyPrint'; a.href=ETSY; a.target='_blank'; a.rel='noopener';
+    a.innerHTML='Get the print-ready file — $4.99<small>4500 × 5400 PNG, no watermark · instant access on Etsy</small>';
+    a.addEventListener('click',function(){ev('buy_click')});
+    dl.insertAdjacentElement('afterend',a);
+    dl.onclick=function(){
+      ev('free_preview_download');
+      setStatus('Preparing your free preview…'); dl.disabled=true;
+      setTimeout(function(){
+        var c=document.createElement('canvas'); c.width=W; c.height=H; render(c.getContext('2d'),1,true);
+        var pw=900, ph=Math.round(H*900/W), p=document.createElement('canvas'); p.width=pw; p.height=ph;
+        var x=p.getContext('2d'); x.drawImage(c,0,0,pw,ph);
+        x.save(); x.globalAlpha=0.28; x.fillStyle='#000'; x.font='bold 46px Arial'; x.textAlign='center';
+        x.translate(pw/2,ph/2); x.rotate(-Math.PI/6);
+        for(var yy=-ph; yy<ph; yy+=150){ x.fillText('PREVIEW · tidy week studio', 0, yy); }
+        x.restore();
+        p.toBlob(function(bl){
+          dl.disabled=false;
+          var url=URL.createObjectURL(bl), name='ultrasound-shirt-PREVIEW.png';
+          try{var l=document.createElement('a');l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove()}catch(_){}
+          var si=document.getElementById('saveimg'), sb=document.getElementById('savebox'); if(si&&sb){si.src=url;sb.hidden=false;}
+          setStatus('Preview saved (watermarked). Want the print-ready file? Tap the green button.');
+        },'image/png');
+      },60);
+    };
+  }
+  var h1=document.querySelector('h1');
+  if(h1){var b=document.createElement('a'); b.id='buyTop'; b.href=ETSY; b.target='_blank'; b.rel='noopener'; b.textContent='Print-ready file — $4.99 on Etsy'; b.addEventListener('click',function(){ev('buy_click_top')}); var wrap=document.createElement('div'); wrap.style.textAlign='center'; wrap.appendChild(b); var sub=h1.nextElementSibling; (sub||h1).insertAdjacentElement('afterend',wrap);}
+})();
 </script>
 </body>
 </html>
