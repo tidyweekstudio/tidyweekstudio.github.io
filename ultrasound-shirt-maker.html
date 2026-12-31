@@ -103,7 +103,7 @@ canvas#mock{display:block;width:100%;height:auto;border-radius:12px}
     <div class="shirt" id="shirt"><canvas id="view" width="900" height="1080" aria-label="Design preview"></canvas></div>
     <p class="hint">Drag the photo to move it · scroll or use the slider to zoom</p>
     <div class="shirtcolors" id="shirtcolors" title="Preview on shirt color"></div>
-    <p class="note" style="text-align:center;margin-top:4px">Shirt colors are just for previewing. You get the print file and choose any shirt when you print.</p>
+    <p class="note" style="text-align:center;margin-top:4px">Shirt colors are just for previewing. Get the print-ready file (no watermark) and choose any shirt when you print.</p>
     <div class="status" id="status"></div>
   </section>
 
@@ -168,7 +168,7 @@ canvas#mock{display:block;width:100%;height:auto;border-radius:12px}
 
 <div id="savebox" hidden style="position:fixed;inset:0;background:rgba(30,28,34,.6);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px">
   <div style="background:#fff;border-radius:16px;padding:16px;max-width:420px;width:100%;text-align:center">
-    <p style="margin:0 0 10px;font-weight:600">Your print file (4500 × 5400, transparent)</p>
+    <p style="margin:0 0 10px;font-weight:600">Your free preview (watermarked)</p>
     <img id="saveimg" alt="Your shirt print file" style="width:100%;height:auto;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px;border-radius:8px">
     <p class="note">Right-click (or long-press on a phone) and choose “Save image”.</p>
     <button class="btn" id="closesave">Close</button>
@@ -179,7 +179,7 @@ canvas#mock{display:block;width:100%;height:auto;border-radius:12px}
   <a href="https://www.pinterest.com/tidyweekstudio/" target="_blank" rel="noopener">Tidy Week Studio on Pinterest</a>.
 </div>
 <footer>
-  Made with 💗 by <b>Tidy Week Studio</b> · Free digital file for personal use · We don't sell or ship shirts · Slogans are original to this tool.<br>
+  Made with 💗 by <b>Tidy Week Studio</b> · Free preview · Print-ready file $4.99 on Etsy · We don't sell or ship shirts · Slogans are original to this tool.<br>
   This tool runs fully in your browser. We never see, store or upload your photo.
 </footer>
 
@@ -518,10 +518,10 @@ loadSample('This is a sample ultrasound. Add yours in step 1 ↓');
   if(dl){
     var a=document.createElement('a'); a.id='buyPrint'; a.href=ETSY; a.target='_blank'; a.rel='noopener';
     a.innerHTML='Get the print-ready file — $4.99<small>4500 × 5400 PNG, no watermark · instant access on Etsy</small>';
-    a.addEventListener('click',function(){ev('buy_click')});
+    a.addEventListener('click',function(){ev('buy_click'); try{TRK('buy_click')}catch(_){}});
     dl.insertAdjacentElement('afterend',a);
     dl.onclick=function(){
-      ev('free_preview_download');
+      ev('free_preview_download'); try{TRK('preview_download')}catch(_){}
       setStatus('Preparing your free preview…'); dl.disabled=true;
       setTimeout(function(){
         var c=document.createElement('canvas'); c.width=W; c.height=H; render(c.getContext('2d'),1,true);
@@ -542,7 +542,7 @@ loadSample('This is a sample ultrasound. Add yours in step 1 ↓');
     };
   }
   var h1=document.querySelector('h1');
-  if(h1){var b=document.createElement('a'); b.id='buyTop'; b.href=ETSY; b.target='_blank'; b.rel='noopener'; b.textContent='Print-ready file — $4.99 on Etsy'; b.addEventListener('click',function(){ev('buy_click_top')}); var wrap=document.createElement('div'); wrap.style.textAlign='center'; wrap.appendChild(b); var sub=h1.nextElementSibling; (sub||h1).insertAdjacentElement('afterend',wrap);}
+  if(h1){var b=document.createElement('a'); b.id='buyTop'; b.href=ETSY; b.target='_blank'; b.rel='noopener'; b.textContent='Print-ready file — $4.99 on Etsy'; b.addEventListener('click',function(){ev('buy_click_top'); try{TRK('buy_click_top')}catch(_){}}); var wrap=document.createElement('div'); wrap.style.textAlign='center'; wrap.appendChild(b); var sub=h1.nextElementSibling; (sub||h1).insertAdjacentElement('afterend',wrap);}
 })();
 </script>
 </body>
